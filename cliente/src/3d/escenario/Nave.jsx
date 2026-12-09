@@ -26,7 +26,6 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { relieveCorrugado, repetir, texturaImagen, texturaPisoInterior, texturaTexto, texturaVidrio } from "../texturas.js";
-import logoPepsico from "./logos/pepsico.jpg";
 import logoInlotrans from "./logos/inlotrans.jpg";
 import { ALTO_MURO, FONDO_BODEGA, MUELLE, anchoBodega, xDeMuelle } from "./medidas.js";
 
@@ -168,8 +167,8 @@ function Ventanal({ largo, posicion, rotacionY = 0, alto = 2.2 }) {
    VALLAS CON LOS LOGOS
 
    En el tramo de fachada que queda libre a la derecha de M1
-   (entre su abrigo y la esquina): arriba PepsiCo, el cliente de
-   la operación, y abajo INLOTRANS. Cada logo va en un tablero
+   (entre su abrigo y la esquina): el logo de INLOTRANS (el anillo
+   «Optimizar · Modelizar · Ejecutar · Medir») en un tablero
    blanco con marco azul de la marca.
    --------------------------------------------------------- */
 
@@ -188,7 +187,6 @@ function Valla({ mapa, x, y, ancho, alto }) {
 
 function VallasLogos({ total }) {
 
-    const pepsico = useMemo(() => texturaImagen(logoPepsico), []);
     const inlotrans = useMemo(() => texturaImagen(logoInlotrans), []);
 
     // Tramo libre: del abrigo de M1 (+1,9 m) hasta la esquina, con margen.
@@ -197,15 +195,12 @@ function VallasLogos({ total }) {
     const libre = hasta - desde;
     const x = (desde + hasta) / 2;
 
-    // Proporciones de las imágenes: PepsiCo 881×265 e INLOTRANS cuadrado (1:1).
-    const anchoPepsico = Math.min(libre - 0.8, 6.6);
-    const altoPepsico = anchoPepsico * 265 / 881;
+    // El logo de INLOTRANS es cuadrado (1:1).
     const altoInlotrans = Math.min(4.6, libre - 0.8);
     const anchoInlotrans = altoInlotrans;
 
     return (
         <group>
-            <Valla mapa={pepsico} x={x} y={ALTO_MURO - 4.6} ancho={anchoPepsico} alto={altoPepsico} />
             <Valla mapa={inlotrans} x={x} y={alturaAnden + 1.2 + altoInlotrans / 2} ancho={anchoInlotrans} alto={altoInlotrans} />
         </group>
     );
